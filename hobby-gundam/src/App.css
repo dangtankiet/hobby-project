@@ -1,0 +1,45 @@
+/* 1. ĐƯA IMPORT FONT LÊN ĐẦU TIÊN (Bắt buộc) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+/* 2. Sau đó mới đến Tailwind CSS */
+@import "tailwindcss";
+@theme{
+  /* screen--tự custom responsive khi sử dụng tailwind thay vì dùng default */
+  --breakpoint-sm: 30rem; /*30x16 =  480px */
+  --breakpoint-md: 48rem; /*48x16 =  768px */
+  --breakpoint-sm: 80rem; /*  1280px */
+  --breakpoint-sm: 87.5rem; /* 1400px */
+  --breakpoint-sm: 96rem; /*  1536px */
+  /* sm:text- lớp này sẽ được áp dụng khi màn hình có kích thước 30 rem trở lên */
+}
+
+:root {
+  --color-primary: #02A9F7;
+  --header-height: 64px;
+}
+
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. ĐỔI 'Inter' THÀNH 'Montserrat' ĐỂ ÁP DỤNG CHO TOÀN TRANG */
+body {
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

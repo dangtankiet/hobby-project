@@ -1,0 +1,1 @@
+create type -> setup Store(usestate auto, dispart, reducer) -> slice(init state - create slice - name - reducer(xử lý action),extrareducer(xử lý bất đồng bộ action))
