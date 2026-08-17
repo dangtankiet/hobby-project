@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGoogle, faApple } from '@fortawesome/free-brands-svg-icons'
 import { useForm } from "react-hook-form"
 import { getRules } from '../utils/rules'
+import { Input } from '../components/Input/Input'
 
 
 interface FormData {
@@ -30,26 +31,20 @@ export const RegisterPage = () => {
                     <p className='text-left text-sm'>Hãy nhập thông tin tài khoản của bạn để đăng ký</p>
                 </div>
                 <form action="" onSubmit={onSubmit} className='flex flex-col items-center mt-5 ' noValidate>
-                    <div className='mb-1'>
-                        
-                        <p className='text-left block font-bold'>Email</p>
-                        <input className='rounded-md  mt-2 mb-2 border p-2 border-black w-2xs' type="email" placeholder="Email"
-                            {...register("email",rules.email)} />
-                            <p className='text-red-600 text-left mt-1  min-h-[1.25rem] text-sm'>{errors.email?.message}</p>
+                    <div className=''>
+                        <p className='text-left font-bold'>Email</p>
+                        <Input name='email' register={register} rules={rules.email} errorMassage={errors.email?.message} placeHolder='Email' type='email' className='mb-1' />
                     </div>
                     <div className=''>
                         <div className='flex'>
                             <p className='text-left font-bold block'>Password</p>
                             <a href='' className='ml-20 text-green-700 hover:text-blue-400 text-[15px] '>Quên mật khẩu</a>
                         </div>
-
-                        <input className='rounded-md  mt-2 border p-2 border-black w-2xs' type="password" placeholder="Mật khẩu" {...register("password",rules.password)} autoComplete='on' />
-                        <p className='text-red-600 text-left mt-1  min-h-[1.25rem] text-sm'>{errors.password?.message}</p>
+                        <Input name='password' register={register} rules={rules.password} errorMassage={errors.password?.message} placeHolder='Password' type='password' className='mb-1' />
                     </div>
                     <div className=''>
                         <p className='text-left block font-bold'>Nhập lại mật khẩu</p>
-                        <input className='rounded-md mb-5  mt-2 border p-2 border-black w-2xs' type="repassword" placeholder="Nhập lại mật khẩu" {...register("confirm_password",{...rules.confirm_password })} autoComplete='on' />
-                        <p className='text-red-600 text-left min-h-[1.25rem] text-sm'>{errors.confirm_password?.message}</p>
+                        <Input name='confirm_password' register={register} rules={rules.confirm_password} errorMassage={errors.confirm_password?.message} placeHolder='Confirm Password' type='password' className='mb-1' autoComplete='on' />
                     </div>
                     <div className='flex flex-col mt-2'>
                         <div className='flex gap-2'>
