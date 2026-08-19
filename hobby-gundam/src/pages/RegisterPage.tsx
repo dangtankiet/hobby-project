@@ -3,18 +3,15 @@ import { data, Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGoogle, faApple } from '@fortawesome/free-brands-svg-icons'
 import { useForm } from "react-hook-form"
-import { getRules } from '../utils/rules'
+import { getRules, type Schema } from '../utils/rules'
 import { Input } from '../components/Input/Input'
-
-
-interface FormData {
-    email: string,
-    password: string,
-    confirm_password: string // tên biến trên server có dạng _
-}
+import { schema } from '../utils/rules'
+import {yupResolver} from '@hookform/resolvers/yup'
+type FormData = Schema
 
 export const RegisterPage = () => {
-    const { register, handleSubmit, getValues, formState: { errors } } = useForm<FormData>()
+    const { register, handleSubmit, getValues, formState: { errors }
+    } = useForm<FormData>({resolver: yupResolver(schema)})
     //   const onSubmit = (event) => {} cách cũ
     // cách mới
     const onSubmit = handleSubmit((data) => {
