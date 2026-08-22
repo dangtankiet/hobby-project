@@ -7,6 +7,9 @@ import { getRules, type Schema } from '../utils/rules'
 import { Input } from '../components/Input/Input'
 import { schema } from '../utils/rules'
 import {yupResolver} from '@hookform/resolvers/yup'
+import {omit} from 'lodash'
+import { useMutation } from '@tanstack/react-query'
+import { registerAccount } from '../apis/auth.api'
 type FormData = Schema
 
 export const RegisterPage = () => {
@@ -14,12 +17,21 @@ export const RegisterPage = () => {
     } = useForm<FormData>({resolver: yupResolver(schema)})
     //   const onSubmit = (event) => {} cách cũ
     // cách mới
-    const onSubmit = handleSubmit((data) => {
-        console.log(data)
-    })
+
     console.log(errors)
     const password = getValues("password") // lấy giá trị nhập vào password
     const rules = getRules(getValues)
+    const registerAccountMutation = useMutation({
+        mutationFn: (body: Omit<FormData,'confirm_password'>) => registerAccount(body)
+    })
+    const onSubmit = handleSubmit((data) => {
+        const body = omit(data,['confirm_password'])
+        registerAccountMutation.mutate(body,{
+            onSuccess: (data) => {
+                console.log(data)
+            }
+        })
+    })
     return (
         <div className='flex h-screen  '>
             <div className='container-left flex flex-col w-1/2 text-black bg-amber-50  gap-4 w-[50%]'>
